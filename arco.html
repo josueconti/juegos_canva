@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trazos</title>
+    <style>
+        #canvas{
+            background: antiquewhite;
+        }
+    </style>
+    <script>
+        window.onload = function(){
+            canvas = document.getElementById('canvas');
+            //es soportado por el navegador
+            if(canvas && canvas.getContext){
+                ctx = canvas.getContext('2d');
+                if (ctx) {
+                    ctx.lineWidth = 10;
+                    ctx.strokeStyle="yellow";
+                    ctx.fillStyle="red";
+
+                    //arco
+                    ctx.beginPath();
+                    //x, y,  amplitud   ,punto de relleno de arco
+                    ctx.arc(100,150,50,1.1*Math.PI, 1.9*Math.PI);
+                    ctx.stroke();
+
+                    //arco1
+                    ctx.beginPath();
+                    ctx.arc(250,150,50,1.1*Math.PI, 1.9*Math.PI, true);//cambiar de sentido el arco
+                    ctx.stroke();
+
+                    //arco2
+                    ctx.beginPath();
+                    ctx.arc(400,150,50,2, 2*Math.PI);//cambiar de sentido el arco
+                    ctx.stroke();
+
+                }
+                else {
+                    console.log('Canvas not loaded');
+                }
+            }
+        }
+    </script>
+
+</head>
+<body>
+<canvas id="canvas" width="600" height="400"></canvas>
+</body>
+</html>

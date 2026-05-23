@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Curva Bezier</title>
+    <style>
+        #canvas{
+            background: antiquewhite;
+        }
+    </style>
+    <script>
+        window.onload = function(){
+            canvas = document.getElementById('canvas');
+            //es soportado por el navegador
+            if(canvas && canvas.getContext){
+                ctx = canvas.getContext('2d');
+                if (ctx) {
+                    ctx.lineWidth = 10;
+                    ctx.strokeStyle="yellow";
+
+                    ctx.beginPath();
+                    var x1=20,y1=20;
+                    ctx.moveTo(x1,y1);
+                    //ctx.quadraticCurveTo(150,200,400,20)
+                    ctx.quadraticCurveTo(20,100,200,20)
+                    ctx.stroke();
+
+
+                }
+                else {
+                    console.log('Canvas not loaded');
+                }
+            }
+        }
+    </script>
+
+</head>
+<body>
+<canvas id="canvas" width="600" height="400"></canvas>
+</body>
+</html>

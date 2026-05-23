@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lineas</title>
+    <style>
+        #canvas{
+            background: antiquewhite;
+        }
+    </style>
+    <script>
+        window.onload = function(){
+            canvas = document.getElementById('canvas');
+            //es soportado por el navegador
+            if(canvas && canvas.getContext){
+                ctx = canvas.getContext('2d');
+                if (ctx) {
+                    //estilos
+                    ctx.lineWidth = 25;
+                    ctx.strokeStyle="yellow";
+
+                    //Iniciamos el trazo
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(50,50);
+                    ctx.lineTo(450,50);
+                    ctx.stroke();
+
+
+                    //otras lineas
+                    ctx.strokeStyle="orange";
+                    ctx.lineCap = 'square';
+                    ctx.beginPath();
+                    ctx.moveTo(50,100);
+                    ctx.lineTo(450,100);
+                    ctx.stroke();
+
+
+                    //otras lineas
+                    ctx.strokeStyle="blue";
+                    ctx.lineCap = 'butt';
+                    ctx.beginPath();
+                    ctx.moveTo(50,150);
+                    ctx.lineTo(450,150);
+                    ctx.stroke();
+
+
+                }
+                else {
+                    console.log('Canvas not loaded');
+                }
+            }
+        }
+    </script>
+
+</head>
+<body>
+<canvas id="canvas" width="600" height="400"></canvas>
+</body>
+</html>

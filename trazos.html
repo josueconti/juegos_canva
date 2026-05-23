@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trazos</title>
+    <style>
+        #canvas{
+            background: antiquewhite;
+        }
+    </style>
+    <script>
+        window.onload = function(){
+            canvas = document.getElementById('canvas');
+            //es soportado por el navegador
+            if(canvas && canvas.getContext){
+                ctx = canvas.getContext('2d');
+                if (ctx) {
+                    ctx.lineWidth = 10;
+                    ctx.strokeStyle="yellow";
+                    ctx.fillStyle="red";
+
+                    //path   //se quedo abierta la puerta
+                    ctx.beginPath();
+                    ctx.moveTo(50,100);
+                    ctx.lineTo(100,50);
+                    ctx.lineTo(150,100);
+                    ctx.lineTo(100,150);
+                    ctx.stroke();
+
+
+                    //path   //se cerro la puerta
+                    ctx.beginPath();
+                    ctx.moveTo(200,100);
+                    ctx.lineTo(250,50);
+                    ctx.lineTo(300,100);
+                    ctx.lineTo(250,150);
+                    ctx.closePath(); // cerrar la ruta o las lineas.
+                    ctx.stroke();
+
+
+                    //path   //se cerro la puerta
+                    ctx.beginPath();
+                    ctx.moveTo(350,100);
+                    ctx.lineTo(400,50);
+                    ctx.lineTo(450,100);
+                    ctx.lineTo(400,150);
+                    ctx.closePath(); // cerrar la ruta o las lineas.
+                    ctx.fill();// rellenar con color  red
+                    ctx.stroke();
+
+                }
+                else {
+                    console.log('Canvas not loaded');
+                }
+            }
+        }
+    </script>
+
+</head>
+<body>
+<canvas id="canvas" width="600" height="400"></canvas>
+</body>
+</html>
