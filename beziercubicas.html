@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Curva Bezier CUBICAS</title>
+    <style>
+        #canvas{
+            background: antiquewhite;
+        }
+    </style>
+    <script>
+        window.onload = function(){
+            canvas = document.getElementById('canvas');
+            //es soportado por el navegador
+            if(canvas && canvas.getContext){
+                ctx = canvas.getContext('2d');
+                if (ctx) {
+                    ctx.lineWidth = 10;
+                    ctx.strokeStyle="yellow";
+                    ctx.beginPath();
+
+                    ctx.moveTo(20,20);
+                    //ver en  css school para ver los parametros
+                    ctx.bezierCurveTo(20,100,400,100,200,300)
+                    ctx.stroke();
+
+                }
+                else {
+                    console.log('Canvas not loaded');
+                }
+            }
+        }
+    </script>
+
+</head>
+<body>
+<canvas id="canvas" width="600" height="400"></canvas>
+</body>
+</html>
